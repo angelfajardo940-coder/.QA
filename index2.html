@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECO-BELÉN | Revista Escolar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff; /* Todo blanco */
+      color: #222;
+      line-height: 1.8;
+    }
+
+/* HERO: texto izq + logo der */
+.hero {
+  height: 35vh;
+  background: #111;
+  display: flex;
+  justify-content: space-between; /* izquierda - derecha */
+  align-items: center;
+  padding: 0 10%;
+  color: white;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.hero h1,
+.hero p {
+  position: relative;
+  z-index: 2;
+  text-align: left; /* alineado a la izquierda */
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.hero-img {
+  position: relative;
+  z-index: 2;
+  max-width: 30%;
+}
+
+.hero-img img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+    /* NAV */
+    nav {
+      background: #1a1a1a;
+      padding: 0.8rem;
+      text-align: center;
+      position: sticky;
+      margin-top: -39px;
+      z-index: 1000;
+    }
+    nav a {
+      color: #eee;
+      margin: 0 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    nav a:hover { color: #f1c40f; }
+
+    /* SECCIONES */
+    section {
+      padding: 3rem 10%;
+      background: #fff; /* 🔽 fondo blanco siempre */
+      margin-bottom: 2rem;
+      border-top: 2px solid #eee;
+    }
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      color: #ffffff;
+
+    }
+
+    /* ARTÍCULOS */
+    article {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    article:nth-child(even) { flex-direction: row-reverse; }
+    article img {
+      width: 40%;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    article div { flex: 1; }
+    article h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    article p { text-align: justify; font-size: 1rem; }
+
+    /* MAPA SESIONES */
+    .editorial {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+    .editorial-texto { flex: 2; }
+    .mapa-sesiones { flex: 1; font-size: 0.95rem; }
+    .titulo-sesiones {
+      background: #222;
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+      padding: 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+    .sesion {
+      padding: 0.6rem;
+      border-left: 4px solid #f1c40f;
+      margin-bottom: 0.8rem;
+      background: #fafafa;
+      border-radius: 4px;
+    }
+    .sesion strong { font-size: 1rem; color: #000; }
+    .sesion span {
+      display: block;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+ 
+
+  .editorial-img-sola {
+  display: block;
+  margin: 2rem auto;
+  max-width: 600px;
+  width: 500px;       /* no fuerza el ancho */
+  border-radius: 0;  /* quita esquinas redondeadas */
+  box-shadow: none;  /* elimina el efecto de caja */
+  background: none;  /* evita fondo blanco */
+  margin-top: 50px;
+}
+
+
+div.izquierda{
+background-color: #ffffff;
+
+
+
+}
+div.derecha{
+background: #ffffff;
+width: 60%;
+}
+img.ambiental1{
+width: 60%;
+margin-left: 130px;
+
+
+}img.ambiental2{
+width: 60%;
+margin-left: 130px;
+height: 200px;
+
+
+}/* BLOQUE FINAL */
+.final-bloque {
+  display: flex;
+  gap: 3rem;
+  padding: 4rem 10%;
+  background: #111;      /* fondo oscuro elegante */
+  color: #fff;
+}
+
+.final-bloque h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+  color: #f1c40f;        /* dorado */
+}
+
+.final-bloque p {
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+
+.final-bloque a {
+  display: inline-block;
+  background: #f1c40f;
+  color: #111;
+  padding: 0.7rem 1.4rem;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.final-bloque a:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Columnas */
+.final-bloque .izq {
+  flex: 1;
+  border-right: 2px solid rgba(255,255,255,0.2);
+  padding-right: 2rem;
+}
+
+.final-bloque .der {
+  flex: 1;
+  padding-left: 2rem;
+  text-align: justify;
+}
+
+
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-texto">
+    <h1>ECO-BELÉN</h1>
+    <p>Revista Escolar - Edición Especial</p>
+  </div>
+
+  <div class="hero-img">
+    <img src="./Imagenes/logo.png" alt="Logo ECO-BELÉN">
+  </div>
+</section>
+
+
+  <!-- NAV -->
+  <nav>
+    <a href="#editorial">Editorial</a>
+    <a href="#ambiental">Ambiental</a>
+    <a href="#academico">Académico</a>
+    <a href="#deportes">Deportes</a>
+    <a href="#cultura">Cultura</a>
+    <a href="#entretenimiento">Entretenimiento</a>
+    <a href="#horoscopo">Horóscopo</a>
+      
+          <a href="index.html">Cerrar sesiòn</a>
+  </nav>
+
+ <!-- EDITORIAL -->
+<section id="editorial">
+  <h2>Editorial</h2>
+  <article class="editorial">
+       <!-- Mapa conceptual de secciones -->
+    <aside class="mapa-sesiones">
+      <div class="titulo-sesiones">OTRAS SESIONES ESPECIALES</div>
+      <br>
+      <div class="sesion"><strong> Ambiental</strong><br><span>“NUESTRA INSTITUCIÓN FORTALECE
+VALORES AMBIENTALES A TRAVÉS DEL
+CUIDADO DE SUS MASCOTAS”</span></div> 
+      <br>
+      <div class="sesion"><strong> Académico</strong><br><span>ENTREGA DE BOLETINES Y SEMANA DE
+NIVELACIONES EN LA INSTITUCIÓN
+</span></div>
+
+ <div class="sesion"><strong> Deportes</strong><br><span>CAMBIO DE RELÁMPAGO POR
+INTERCLASES
+
+</span></div>
+      <br>
+      <div class="sesion"><strong> Actividades Culturales</strong><br><span>IZADA DE BANDERA, BATALLA DE BOYACÁ
+UNIDOS EN LA FE Y EL CONOCIMIENTO:
+BENDICIONES PARA NUESTRA
+COMUNIDAD EDUCATIVA</span></div>
+      <br>      <div class="sesion"><strong> Columna de Opinión</strong><br><span>Hay que aprender matemáticas</span></div><br>
+
+      <div class="sesion"><strong> Entretenimiento</strong><br><span>Poema y Horóscopo escolar</span></div>
+    </aside>
+    <!-- Texto -->
+    <div class="editorial-texto">
+      <h3>Tu voz, nuestra inspiración</h3>
+      <p>
+        Querida comunidad escolar:<br><br>
+        Con mucha alegría presentamos esta nueva edición de nuestro periódico, que viene cargada de novedades y espacios para todos ustedes. 
+        A partir de hoy, abrimos un lugar especial donde compartiremos las producciones hechas por nuestros propios estudiantes.<br><br>
+        La creatividad que nace en nuestras aulas merece ser leída y apreciada por todos, por eso queremos que este periódico sea la voz y 
+        el reflejo de nuestra comunidad.<br><br>
+        En esta ocasión, encontrarán un hermoso poema que nos regala la sensibilidad de uno de nuestros compañeros. Pero no solo serán poemas: 
+        también publicaremos cuentos, relatos, ensayos, caricaturas, dibujos o cualquier creación artística o literaria que quieran mostrar.<br><br>
+        Además, para cerrar con un toque especial esta edición, en la última página hemos preparado una sorpresa: nuestro Horóscopo Escolar. 
+        Allí encontrarás mensajes divertidos y motivadores según tu signo, con un aire muy estudiantil. <br><br>
+        ¿Quieres saber qué dice el destino para tu signo?<br>
+        ¡No olvides ir hasta la última hoja y descubrirlo!
+      </p>
+<img src="./Imagenes/30 de agosto, 2025/editorial/editorial.1-removebg-preview.png" 
+     class="editorial-img-sola" 
+     alt="Editorial imagen extra">
+
+    </div>
+
+ 
+  </article>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- AMBIENTAL -->
+  <section id="ambiental">
+    <h2>Ambiental</h2>
+    <article>
+
+
+
+      <div class="izquierda">
+          <img src="./Imagenes/30 de agosto, 2025/ambiental/ambiental1.png"  class="ambiental1"><br>
+     
+        <p>cias a su testimonio, hoy conocemos un poco más sobre este
+valioso patrimonio natural que embellece nuestro colegio. Los
+árboles que nos brindan sombra y frescura no llegaron por
+casualidad: fueron sembrados con esfuerzo, visión y amor por parte
+de los fundadores y estudiantes de aquella primera generación.
+<br><br>
+A lo largo de estas décadas, los árboles han crecido junto con la
+institución, recordándonos la importancia de cuidar y preservar el
+entorno. Más que parte del paisaje, son un símbolo de historia,
+compromiso y vida.
+Ahora, es responsabilidad de las nuevas generaciones seguir protegiéndolos para que continúen
+acompañando a muchos estudiantes más en su paso por el colegio.
+
+<br><br>Reporter@s: Jhoel Araquebr
+<br>
+Fotógraf@: Karen Rivera</p>
+
+
+
+    </div>
+
+    <div class="derecha">
+ <h3> RAÍCES DE HISTORIA: LOS ÁRBOLES QUE
+CRECIERON CON NUESTRO COLEGIO
+</h3>
+        <p>Un legado natural sembrado por los fundadores y que hoy nos inspira a cuidar el ambiente
+Una de las características más importantes de nuestro colegio son sus árboles. A lo largo de los años, ellos han
+brindado sombra, aire fresco y un ambiente natural que ha acompañado a generaciones de estudiantes.
+Muchas personas se han preguntado sobre la historia de estos árboles:
+¿Quién los plantó? ¿Cuándo fueron sembrados? ¿Cómo se han conservado?
+SOMOS LA VOZ DE NUESTRA INSTITUCIÓN. <br><br>
+Para responder estas preguntas, se realizó una entrevista al profesor
+Alfonzo Villamizar Carrillo, reconocido docente de Educación Física y
+uno de los fundadores del colegio, quien ha estado vinculado a la
+institución desde su apertura.
+Según recuerda el profesor Villamizar, cuando el colegio abrió sus
+puertas en 1989 “no había árboles y el lugar se sentía sin vida”</p>
+
+
+
+. Fue
+entonces cuando, junto con el profesor Álvaro y los estudiantes de la
+primera generación, impulsaron una campaña de siembra con el
+propósito de darle vitalidad al nuevo espacio educativo y crear un
+ambiente más fresco y acogedor. <br><br>
+Han pasado 36 años desde aquella siembra, y aunque al inicio no fue
+fácil cuidarlos —pues los estudiantes no tenían mucha conciencia
+ambiental—, el esfuerzo dio frutos.
+“A pesar de las dificultades, hemos
+logrado conservar los arbolitos hasta el día de hoy”
+, afirma Villamizar.
+.
+Gra
+<br><br>
+
+</p>
+    </div>
+ 
+
+
+    </article>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ACADÉMICO -->
+  <section id="academico">
+    <h2>Académico</h2>
+    <article>
+      <div>
+        <h3>Pruebas Saber 11°</h3>
+        <p>[Texto académico]</p>
+      </div>
+      <img src="img/academico1.jpg" alt="Académico">
+    </article>
+  </section>
+
+  <!-- DEPORTES -->
+  <section id="deportes">
+    <h2>Deportes</h2>
+    <article>
+      <div>
+        <h3>Intercolegiados Balonmano</h3>
+        <p>[Texto deportes]</p>
+      </div>
+      <img src="img/deportes1.jpg" alt="Deportes">
+    </article>
+  </section>
+
+  <!-- CULTURA -->
+  <section id="cultura">
+    <h2>Cultura</h2>
+    <article>
+      <div>
+        <h3>Izada de bandera</h3>
+        <p>[Texto cultural]</p>
+      </div>
+      <img src="img/cultura1.jpg" alt="Cultura">
+    </article>
+  </section>
+
+  <!-- OPINIÓN -->
+  <section id="opinion">
+    <h2>Opinión</h2>
+    <article>
+      <div>
+        <h3>Hay que aprender matemáticas</h3>
+        <p>[Texto opinión]</p>
+      </div>
+      <img src="img/opinion1.jpg" alt="Opinión">
+    </article>
+  </section>
+
+  <!-- ENTRETENIMIENTO -->
+  <section id="entretenimiento">
+    <h2>Entretenimiento</h2>
+    <article>
+      <div>
+        <h3>Poema: Maquillaje</h3>
+        <p>[Texto poema]</p>
+      </div>
+      <img src="img/poema.jpg" alt="Poema">
+    </article>
+  </section>
+
+
+<!-- BLOQUE FINAL -->
+<section id="final-bloque" class="final-bloque">
+  <div class="izq">
+    <h2>Series Anteriores</h2>
+    <p>Consulta las ediciones anteriores de ECO-BELÉN y revive los mejores momentos.</p>
+    <a href="series-anteriores.html">Ver series anteriores</a>
+  </div>
+
+  <div class="der">
+    <h2>¿Quiénes Somos?</h2>
+    <p>Somos estudiantes y docentes de la Institución Educativa Belén, comprometidos con la creación de un espacio informativo, cultural y recreativo.</p>
+    <p>&copy; 2024 ECO-BELÉN | Revista Escolar</p>
+  </div>
+</section>
+
+</body>
+</html>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
